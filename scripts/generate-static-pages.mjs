@@ -138,14 +138,14 @@ export const GUIDE_PAGES = [
   }),
   guide({
     slug: 'single-quotes-in-json',
-    title: 'Single Quotes in JSON: Can JSON Use Single Quotes?',
-    description: 'Fix single quotes in JSON by replacing invalid delimiters with double quotes and checking whether the source is JavaScript, JSON5, or strict JSON.',
-    summary: 'Single quotes in JSON are invalid in the strict format. Replace delimiters with double quotes, then validate the complete document.',
-    searchAnswer: 'Strict JSON does not allow single quotes around keys or string values. Replace those delimiters with double quotes, then validate the complete document.',
+    title: 'JSON Single Quotes: Why They Fail and How to Fix Them',
+    description: 'JSON single quotes are invalid in strict JSON. Replace quoted keys and string values with double quotes, then validate the full object without changing apostrophes inside values.',
+    summary: 'JSON single quotes are invalid in strict JSON. Replace delimiters with double quotes and preserve apostrophes inside string values.',
+    searchAnswer: 'No. Strict JSON does not allow single quotes around keys or string values. Replace those delimiters with double quotes, preserve apostrophes inside values, and validate again.',
     fixSteps: [
-      'Change JSON keys and string delimiters from single quotes to double quotes.',
-      'Keep apostrophes inside double-quoted values unless they are syntax delimiters.',
-      'Validate again because copied JavaScript objects may also contain comments or trailing commas.',
+      'Change single-quoted JSON keys and string values to double-quoted strings.',
+      'Do not replace apostrophes inside an already double-quoted value; only change string delimiters.',
+      'Validate the complete document because copied JavaScript or JSON5 may also contain comments or trailing commas.',
     ],
     primaryKeyword: 'single quotes in JSON',
     invalidCode: `{
@@ -158,7 +158,7 @@ export const GUIDE_PAGES = [
 }`,
     sections: [
       section('The short answer', [
-        'Single quotes in JSON are invalid string delimiters in the strict format. Property names and string values must be wrapped in double quotes. If you paste `{\'name\': \'Ada\'}` into a strict JSON parser, it fails even though a JavaScript console may accept something similar as an object literal.',
+        'JSON single quotes are invalid string delimiters in the strict format. Property names and string values must be wrapped in double quotes. If you paste `{\'name\': \'Ada\'}` into a strict JSON parser, it fails even though a JavaScript console may accept something similar as an object literal.',
         'This article is for developers who copied data from JavaScript, Python, documentation, or a log and need to turn it into valid JSON. The fix is to replace single quotes around keys and string values with double quotes, while preserving apostrophes inside string values by escaping them only when needed.',
       ]),
       section('JSON is not a JavaScript object literal', [
@@ -192,9 +192,15 @@ export const GUIDE_PAGES = [
   }),
   guide({
     slug: 'unquoted-property-name-in-json',
-    title: 'Unquoted Property Name in JSON: The Correct Fix',
-    description: 'Strict JSON requires object property names to be double-quoted. Learn how to fix unquoted keys safely.',
-    summary: 'An unquoted property name is valid in many JavaScript object literals, but it is not valid JSON.',
+    title: 'Unquoted Property Name in JSON: Add Double Quotes',
+    description: 'Fix an unquoted property name in JSON by putting double quotes around every object key, keeping the colon, and validating the complete document.',
+    summary: 'An unquoted JSON property name is a bare key such as `name`; strict JSON requires every object key to be a double-quoted string.',
+    searchAnswer: 'Strict JSON requires every object property name to be a double-quoted string. Change `name: "Ada"` to `"name": "Ada"`, then validate the complete document.',
+    fixSteps: [
+      'Put double quotes around each unquoted object key and keep the colon after the closing quote.',
+      'Check commas between properties after quoting the keys, especially in copied JavaScript objects.',
+      'Validate the complete document because unquoted keys may appear alongside single quotes or trailing commas.',
+    ],
     primaryKeyword: 'unquoted property name in JSON',
     invalidCode: `{
   name: "Ada",
@@ -206,7 +212,7 @@ export const GUIDE_PAGES = [
 }`,
     sections: [
       section('What the error means', [
-        'An unquoted property name means an object key appears as a bare word instead of a double-quoted string. In JSON, every object key must be a string. That means `name: "Ada"` is invalid, while `"name": "Ada"` is valid.',
+        'An unquoted property name in JSON means an object key appears as a bare word instead of a double-quoted string. In JSON, every object key must be a string. That means `name: "Ada"` is invalid, while `"name": "Ada"` is valid.',
         'This article is for developers who copied a JavaScript-style object into a JSON tool or API client. The data may look reasonable, but strict JSON parsers reject it because object keys must be quoted consistently.',
       ]),
       section('Why JSON requires quoted keys', [

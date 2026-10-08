@@ -114,14 +114,14 @@ describe('V3 static page registry', () => {
         ],
       },
       'single-quotes-in-json': {
-        title: 'Single Quotes in JSON: Can JSON Use Single Quotes?',
-        description: 'Fix single quotes in JSON by replacing invalid delimiters with double quotes and checking whether the source is JavaScript, JSON5, or strict JSON.',
-        summary: 'Single quotes in JSON are invalid in the strict format. Replace delimiters with double quotes, then validate the complete document.',
-        searchAnswer: 'Strict JSON does not allow single quotes around keys or string values. Replace those delimiters with double quotes, then validate the complete document.',
+        title: 'JSON Single Quotes: Why They Fail and How to Fix Them',
+        description: 'JSON single quotes are invalid in strict JSON. Replace quoted keys and string values with double quotes, then validate the full object without changing apostrophes inside values.',
+        summary: 'JSON single quotes are invalid in strict JSON. Replace delimiters with double quotes and preserve apostrophes inside string values.',
+        searchAnswer: 'No. Strict JSON does not allow single quotes around keys or string values. Replace those delimiters with double quotes, preserve apostrophes inside values, and validate again.',
         fixSteps: [
-          'Change JSON keys and string delimiters from single quotes to double quotes.',
-          'Keep apostrophes inside double-quoted values unless they are syntax delimiters.',
-          'Validate again because copied JavaScript objects may also contain comments or trailing commas.',
+          'Change single-quoted JSON keys and string values to double-quoted strings.',
+          'Do not replace apostrophes inside an already double-quoted value; only change string delimiters.',
+          'Validate the complete document because copied JavaScript or JSON5 may also contain comments or trailing commas.',
         ],
         relatedGuideSlugs: [
           'strict-json-vs-json5',
@@ -131,13 +131,13 @@ describe('V3 static page registry', () => {
       },
       'unexpected-non-whitespace-character-after-json': {
         title: 'Unexpected Non-Whitespace Character After JSON: Fix Extra Data',
-        description: 'Fix unexpected non-whitespace character after JSON errors by removing logs, concatenated values, or extra text after the first JSON document.',
-        summary: 'Unexpected non-whitespace character after JSON means the parser finished one value and found extra data after it.',
-        searchAnswer: 'The parser finished one valid JSON value and then found extra non-whitespace text. Remove the second value, log prefix, or trailing response data.',
+        description: 'Fix unexpected non-whitespace character after JSON by removing logs, concatenated JSON, HTML, or other extra text after the first complete value.',
+        summary: 'Unexpected non-whitespace character after JSON means one valid value ended, but extra text remained after it.',
+        searchAnswer: 'The parser finished one valid JSON value and then found extra text. Remove the log, HTML, or second JSON value after it before parsing again.',
         fixSteps: [
-          'Find the first complete object, array, string, number, boolean, or null value.',
-          'Remove logs, concatenated JSON, HTML, or other characters after that value.',
-          'If multiple JSON values are intentional, parse a documented stream format instead of one JSON document.',
+          'Find where the first complete JSON value ends and inspect the next non-whitespace character.',
+          'Remove log text, HTML, or a second concatenated JSON value after that first value.',
+          'If multiple values are intentional, parse a documented stream format instead of one JSON document.',
         ],
         relatedGuideSlugs: [
           'extra-data-after-json',
@@ -171,6 +171,17 @@ describe('V3 static page registry', () => {
           'fix-invalid-json',
         ],
       },
+      'unquoted-property-name-in-json': {
+        title: 'Unquoted Property Name in JSON: Add Double Quotes',
+        description: 'Fix an unquoted property name in JSON by putting double quotes around every object key, keeping the colon, and validating the complete document.',
+        summary: 'An unquoted JSON property name is a bare key such as `name`; strict JSON requires every object key to be a double-quoted string.',
+        searchAnswer: 'Strict JSON requires every object property name to be a double-quoted string. Change `name: "Ada"` to `"name": "Ada"`, then validate the complete document.',
+        fixSteps: [
+          'Put double quotes around each unquoted object key and keep the colon after the closing quote.',
+          'Check commas between properties after quoting the keys, especially in copied JavaScript objects.',
+          'Validate the complete document because unquoted keys may appear alongside single quotes or trailing commas.',
+        ],
+      },
     }
 
     for (const [slug, expected] of Object.entries(expectedPages)) {
@@ -201,7 +212,7 @@ describe('V3 static page registry', () => {
     expect(unexpectedTokenHtml).toContain('At position 0, JSON.parse failed on the first character.')
     expect(unexpectedTokenHtml).toContain('Inspect the raw response body and status before calling response.json().')
     expect(singleQuotesHtml).toContain('Strict JSON does not allow single quotes around keys or string values.')
-    expect(extraDataHtml).toContain('The parser finished one valid JSON value and then found extra non-whitespace text.')
+    expect(extraDataHtml).toContain('The parser finished one valid JSON value and then found extra text.')
     expect(renderStaticPage(GUIDE_PAGES.find((page) => page.slug === 'json-parse-error'))).toContain('href="/json-error-finder/"')
   })
 
