@@ -1414,7 +1414,8 @@ export function renderStaticPage(page, options = {}) {
       ${renderStaticHeader()}
       ${renderStaticBody(page)}
       ${renderStaticFooter()}
-    </main>`
+    </main>
+    ${page.slug === 'single-quotes-in-json' ? scriptLinks.map((href) => `<script type="module" crossorigin src="${href}"></script>`).join('\n    ') : ''}`
 
   return `<!doctype html>
 <html lang="en">
@@ -1804,6 +1805,7 @@ function renderGuidePage(page) {
   <h1>${escapeHtml(page.title)}</h1>
   <p class="article-updated">${escapeHtml(contentUpdatedLabel)}</p>
   <p class="static-lead">${escapeHtml(page.summary)}</p>
+  ${page.slug === 'single-quotes-in-json' ? '<div id="single-quote-tool"><p>Loading the single quote repair tool. Enable JavaScript to paste, repair, and validate JSON here.</p></div>' : ''}
   ${page.searchAnswer ? `<section class="article-answer" aria-label="Quick answer">
     <p class="eyebrow">Quick answer</p>
     <p>${escapeInlineCode(page.searchAnswer)}</p>
@@ -1812,7 +1814,7 @@ function renderGuidePage(page) {
     </ol>` : ''}
   </section>` : ''}
   ${renderGuideFixPath(page)}
-  <div class="article-cta top"><a href="/json-error-finder/">Try it in JSON Error Finder</a></div>
+  ${page.slug === 'single-quotes-in-json' ? '' : '<div class="article-cta top"><a href="/json-error-finder/">Try it in JSON Error Finder</a></div>'}
   <nav class="article-toc" aria-label="Article sections">
     <strong>On this page</strong>
     ${page.sections.map((item) => `<a href="#${slugify(item.heading)}">${escapeHtml(item.heading)}</a>`).join('')}

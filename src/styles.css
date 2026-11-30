@@ -1631,3 +1631,41 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   .static-nav { flex-wrap: wrap; gap: 12px; }
   .article-shell h1 { font-size: 31px; }
 }
+.quote-tool {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #94a3b8;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #172033;
+}
+.quote-tool h2 { margin-top: 4px; }
+.quote-tool label { display: block; margin: 16px 0 8px; font-weight: 600; }
+.quote-tool textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 14px;
+  background: white;
+  color: #172033;
+  font: 16px/24px ui-monospace, monospace;
+}
+.quote-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.quote-tool button {
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: white;
+  color: #172033;
+  font-size: 14px;
+}
+.quote-actions button:first-child { background: #174ec4; color: white; border-color: #174ec4; }
+.quote-tool button:disabled { opacity: .5; cursor: default; }
+.quote-tool :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.quote-status { padding: 14px; border-radius: 8px; background: #e2e8f0; overflow-wrap: anywhere; }
+.quote-status.invalid { background: #fff1e6; color: #713f12; }
+.quote-status.valid { background: #dcfce7; color: #14532d; }

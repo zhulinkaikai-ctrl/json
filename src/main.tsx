@@ -2,10 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import App from './App'
+import SingleQuoteTool from './SingleQuoteTool'
 import './styles.css'
 
-createRoot(document.getElementById('root')!).render(
+const quoteTool = document.getElementById('single-quote-tool')
+createRoot(quoteTool ?? document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {quoteTool ? <SingleQuoteTool /> : <App />}
   </StrictMode>,
 )

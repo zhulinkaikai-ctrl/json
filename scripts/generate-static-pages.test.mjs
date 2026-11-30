@@ -30,6 +30,16 @@ const keywordMapPath = path.resolve(
 )
 
 describe('V3 static page registry', () => {
+  it('mounts the repair tool and its runtime only on the single quotes guide', () => {
+    const page = GUIDE_PAGES.find(page => page.slug === 'single-quotes-in-json')
+    const html = renderStaticPage(page, { scriptLinks: ['/assets/app.js'] })
+    expect(html).toContain('id="single-quote-tool"')
+    expect(html).toContain('src="/assets/app.js"')
+    expect(html).not.toContain('class="article-cta top"')
+    const other = renderStaticPage(GUIDE_PAGES.find(page => page.slug !== 'single-quotes-in-json'), { scriptLinks: ['/assets/app.js'] })
+    expect(other).not.toContain('id="single-quote-tool"')
+    expect(other).not.toContain('src="/assets/app.js"')
+  })
   it('defines the expected canonical site URL and entry-page route count', () => {
     expect(SITE_URL).toBe('https://jsonfmt.org')
     expect(PAGE_ROUTES.length).toBeGreaterThanOrEqual(54)
