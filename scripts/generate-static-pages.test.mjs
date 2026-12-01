@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +30,20 @@ const keywordMapPath = path.resolve(
 )
 
 describe('V3 static page registry', () => {
+  it('keeps the built runtime on the interactive guide when writing production pages', async () => {
+    const outputDir = mkdtempSync(path.join(tmpdir(), 'jsonfmt-interactive-guide-'))
+    try {
+      writeFileSync(path.join(outputDir, 'index.html'), '<script type="module" src="/assets/app.js"></script>')
+      await writeStaticPages(outputDir)
+      const html = readFileSync(path.join(outputDir, 'guides/single-quotes-in-json/index.html'), 'utf8')
+      expect(html).toContain('id="single-quote-tool"')
+      expect(html).toContain('src="/assets/app.js"')
+      const other = readFileSync(path.join(outputDir, 'guides/expected-double-quoted-property-name/index.html'), 'utf8')
+      expect(other).not.toContain('src="/assets/app.js"')
+    } finally {
+      rmSync(outputDir, { recursive: true, force: true })
+    }
+  })
   it('mounts the repair tool and its runtime only on the single quotes guide', () => {
     const page = GUIDE_PAGES.find(page => page.slug === 'single-quotes-in-json')
     const html = renderStaticPage(page, { scriptLinks: ['/assets/app.js'] })

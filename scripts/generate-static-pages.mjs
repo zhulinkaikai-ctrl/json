@@ -170,8 +170,8 @@ export const GUIDE_PAGES = [
         'Do not run a naive find-and-replace on complex data if values contain contractions or apostrophes. Validate after each change or use a trusted conversion step that understands string boundaries.',
       ]),
       section('What JSONFmt reports', [
-        'When JSONFmt detects a single quote outside a valid string, it classifies the error as a single-quote issue. The diagnostic panel explains that strict JSON strings must use double quotes and gives a direct repair instruction. The tool does not send your JSON to a server and does not rewrite the input automatically.',
-        'After you replace the quotes and the JSON becomes valid, the Format and Minify actions become available. That gives you a second check that the document is truly parseable strict JSON.',
+        'Paste your JSON into the repair tool on this page to see the error line and column. Choose `Show error in input` to select the problem character, then choose `Fix single quotes` to convert quoted keys and values. Apostrophes inside already double-quoted strings are preserved, and your JSON stays in your browser.',
+        'The tool replaces your input only when the complete repaired document passes strict JSON validation. If another syntax error prevents validation, your original input stays unchanged. Use `Undo repair` to restore the original after a successful conversion, or `Clear` to empty the editor.',
       ]),
     ],
     relatedGuideSlugs: [
@@ -1493,7 +1493,7 @@ export async function writeStaticPages(distDir = 'dist') {
       outputPath,
       renderStaticPage(page, {
         cssLinks,
-        scriptLinks: page.kind === 'tool' || page.kind === 'home' ? scriptLinks : [],
+        scriptLinks,
       }),
       'utf8',
     )
