@@ -188,6 +188,9 @@ export const GUIDE_PAGES = [
       ['Can JSON use single quotes?', 'No. JSON keys and string values must use double quotes.'],
       ['Why does my browser console accept single quotes?', 'The console may be evaluating a JavaScript object literal, not strict JSON.'],
       ['Should I replace every single quote?', 'Only replace single quotes that delimit JSON keys or string values. Apostrophes inside double-quoted strings can remain.'],
+      ['How do I include an apostrophe inside a JSON string?', 'Use double quotes around the string: {"message": "It\'s ready"} is valid JSON. An apostrophe needs no escape inside a double-quoted JSON string. Escaping it with a backslash is not a valid JSON escape sequence.'],
+      ['Can JSON.parse read a string that contains single-quoted JSON?', 'No. JSON.parse requires strict JSON even if the surrounding JavaScript string uses valid JavaScript syntax. For example, JSON.parse("{\'name\': \'Ada\'}") fails. Convert the JSON string delimiters here, or use JSON.stringify on the original JavaScript object.'],
+      ['How do I turn a Python dictionary into JSON?', 'For a dictionary object in Python, use json.dumps(data) instead of str(data) or replacing quotes. The JSON serializer handles strings and converts Python True, False, and None to JSON true, false, and null. This page repairs quote delimiters only; it does not convert Python literals or evaluate Python code.'],
     ],
   }),
   guide({
